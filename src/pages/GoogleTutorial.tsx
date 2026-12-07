@@ -16,7 +16,7 @@ const sections = [
         <ul className="space-y-3 mt-3">
           <li>
             <div className="font-semibold text-foreground">Vivo / iQOO</div>
-            <div className="text-muted-foreground text-sm mt-0.5">服务框架与 Play 服务为系统内置，无需安装。Play 商店可在 Vivo 应用商店中搜索“谷歌”下载安装，或前往网盘 Google全家桶安装 ❸Play 商店。安装后登录谷歌账号即可使用。如设置 → 系统管理与升级中没有 Google 入口，请按普通安卓流程安装三件套。</div>
+            <div className="text-muted-foreground text-sm mt-0.5">服务框架与 Play 服务为系统内置，无需安装。Play 商店可在 Vivo 应用商店中搜索“谷歌”下载安装，或按下方“安装三件套”里的分享链接，打开“3Play商店”文件夹安装。安装后登录谷歌账号即可使用。如设置 → 系统管理与升级中没有 Google 入口，请按普通安卓流程安装三件套。</div>
           </li>
           <li>
             <div className="font-semibold text-foreground">小米 / 红米</div>
@@ -36,7 +36,7 @@ const sections = [
           </li>
           <li>
             <div className="font-semibold text-foreground">华为</div>
-            <div className="text-muted-foreground text-sm mt-0.5">鸿蒙 4.x 及以下机型请勿直接安装三件套，请前往网盘“华为Gbox辅助”目录下载 GBox（首选，无广告）或 GSpace（备选，有广告），在沙盒环境内使用谷歌服务。建议使用不重要的小号登录，消息推送可能延迟。鸿蒙 5.0 以上机型目前暂无稳定方案，建议使用其他品牌设备。</div>
+            <div className="text-muted-foreground text-sm mt-0.5">鸿蒙 4.x 及以下机型请勿直接安装三件套，请按下方“安装三件套”里的分享链接，打开“华为Gbox辅助”文件夹下载 GBox（首选，无广告）或 GSpace（备选，有广告），在沙盒环境内使用谷歌服务。建议使用不重要的小号登录，消息推送可能延迟。鸿蒙 5.0 以上机型目前暂无稳定方案，建议使用其他品牌设备。</div>
           </li>
           <li>
             <div className="font-semibold text-foreground">魅族</div>
@@ -57,8 +57,8 @@ const sections = [
       <>
         <p>请先连接好网络加速，再按以下顺序安装：</p>
         <ol>
-          <li>前往网盘：高价值资源包 → 热门应用 → Google全家桶</li>
-          <li>按顺序安装：❶服务框架（请按您的安卓版本选择，查看方法：设置 → 关于手机 → Android 版本，显示几就选几）→ ❷Play 服务 → ❸Play 商店</li>
+          <li>打开分享链接下载“谷歌框架”文件夹：<a href="https://wwwa.qyshare.com:2083/s/c1rwbr" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2" style={{ color: "#38bdf8" }}>https://wwwa.qyshare.com:2083/s/c1rwbr</a></li>
+          <li>按文件夹里的 1、2、3 顺序安装：❶服务框架（请按您的安卓版本选择，查看方法：设置 → 关于手机 → Android 版本，显示几就选几）→ ❷Play 服务 → ❸Play 商店；Play 服务是压缩包，先解压再安装</li>
           <li>安装完成后重启手机</li>
           <li>三件套无需使用 SAI 安装，直接安装即可</li>
         </ol>
