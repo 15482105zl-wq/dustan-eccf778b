@@ -10,6 +10,7 @@ interface Props {
 
 const CODE = "dustan1024";
 const SITE_URL = "https://geilijiasu.com";
+const PC_DOWNLOAD_URL = "https://wwwa.qyshare.com:2083/s/pmeha1";
 
 const HIGHLIGHTS = [
   "电竞级专线，延迟更低更稳定",
@@ -32,7 +33,7 @@ export default function GameAccelerateModal({ open, onOpenChange }: Props) {
     try {
       await navigator.clipboard.writeText(CODE);
       setCopied(true);
-      toast({ title: "兑换码已复制" });
+      toast({ title: "兑换码已复制", duration: 500 });
       setTimeout(() => setCopied(false), 2000);
     } catch {
       toast({ title: "复制失败，请手动长按复制", variant: "destructive" });
@@ -91,13 +92,20 @@ export default function GameAccelerateModal({ open, onOpenChange }: Props) {
           </button>
         </div>
 
-        <button
-          onClick={() => window.open(SITE_URL, "_blank", "noopener,noreferrer")}
-          className="w-full rounded-xl py-3 font-semibold text-white"
+        <a
+          href={SITE_URL} target="_blank" rel="noopener noreferrer"
+          className="block w-full text-center rounded-xl py-3 font-semibold text-white"
           style={{ background: "linear-gradient(90deg,#38bdf8,#6366f1)" }}
         >
           去官网下载
-        </button>
+        </a>
+        <a
+          href={PC_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer"
+          className="mt-2 block w-full text-center rounded-xl py-3 font-semibold text-white"
+          style={{ background: "linear-gradient(90deg,#38bdf8,#6366f1)" }}
+        >
+          下载 PC 版
+        </a>
         <p className="text-center text-xs text-muted-foreground">兑换一次，终身有效。</p>
       </DialogContent>
     </Dialog>
