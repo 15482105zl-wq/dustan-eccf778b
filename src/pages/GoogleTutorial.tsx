@@ -36,7 +36,7 @@ const sections = [
           </li>
           <li>
             <div className="font-semibold text-foreground">华为</div>
-            <div className="text-muted-foreground text-sm mt-0.5">鸿蒙 4.x 及以下机型请勿直接安装三件套，请按下方“安装三件套”里的分享链接，打开“华为Gbox辅助”文件夹下载 GBox（首选，无广告）或 GSpace（备选，有广告），在沙盒环境内使用谷歌服务。建议使用不重要的小号登录，消息推送可能延迟。鸿蒙 5.0 以上机型目前暂无稳定方案，建议使用其他品牌设备。</div>
+            <div className="text-muted-foreground text-sm mt-0.5">国行华为是鸿蒙系统，不是安卓。三件套装得上但用不稳（没有谷歌认证，会闪退、登录失败、收不到推送），不要直接装。走沙盒方案：GBox 是一个沙盒应用，相当于在手机里再装一个能跑谷歌的小环境，谷歌服务和 Play 商店都在 GBox 里面打开使用，不用装到手机系统里。请按下方“安装三件套”里的分享链接，打开“华为Gbox辅助”文件夹下载 GBox（首选，无广告）或 GSpace（备选，有广告）。建议使用不重要的小号登录，消息推送可能延迟。鸿蒙 5.0 以上机型目前暂无稳定方案，建议使用其他品牌设备。</div>
           </li>
           <li>
             <div className="font-semibold text-foreground">魅族</div>
