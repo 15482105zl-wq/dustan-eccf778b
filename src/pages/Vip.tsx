@@ -13,6 +13,7 @@ import UnlockForum from "@/components/UnlockForum";
 import GameAccelerateModal from "@/components/GameAccelerateModal";
 import AuthGateModal from "@/components/AuthGateModal";
 import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { track } from "@/lib/track";
 
@@ -70,10 +71,24 @@ const FALLBACK_ROWS: VipResourceRow[] = [
 ];
 
 
+const NOTICE_SLOT = "accelerate_marquee";
+// 公告图标默认📢；文案开头自带 emoji 时用文案自带的
+const NOTICE_ICON = "📢";
+// 默认消息已清空（boss 2026-11-10 令：滚动条暂时不显示）；
+// 数据库 site_notices 有文案时仍会显示，管理员在页面上编辑公告也可重新打开。
+// 2026-12-08 boss 令：滚动公告从加速页挪到首页（标题下面、卡片上面），加速页不再放。
+const DEFAULT_NOTICE = "";
+
+
 const Vip = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
+  const { toast } = useToast();
+  const [noticeText, setNoticeText] = useState(DEFAULT_NOTICE);
+  const [editingNotice, setEditingNotice] = useState(false);
+  const [noticeDraft, setNoticeDraft] = useState("");
+  const [savingNotice, setSavingNotice] = useState(false);
   const [forumOpen, setForumOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [rows, setRows] = useState<VipResourceRow[]>(FALLBACK_ROWS);
@@ -84,6 +99,52 @@ const Vip = () => {
   const canInteract = !!user?.email_confirmed_at;
 
   useEffect(() => { track("visit_vip", "VIP页访问", "visit"); }, []);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const { data, error } = await supabase
+          .from("site_notices" as any)
+          .select("text")
+          .eq("slot", NOTICE_SLOT)
+          .eq("is_active", true)
+          .maybeSingle();
+        if (!error && data && (data as any).text) setNoticeText((data as any).text);
+      } catch {
+        /* 读取失败时用默认文案 */
+      }
+    })();
+  }, []);
+
+  const saveNotice = async () => {
+    const text = noticeDraft.trim();
+    setSavingNotice(true);
+    try {
+      if (!text) {
+        const { error } = await supabase
+          .from("site_notices" as any)
+          .update({ is_active: false, updated_at: new Date().toISOString() } as any)
+          .eq("slot", NOTICE_SLOT);
+        if (error) throw error;
+        setNoticeText("");
+        setEditingNotice(false);
+        toast({ title: "滚动公告已关闭" });
+      } else {
+        const { error } = await supabase
+          .from("site_notices" as any)
+          .update({ text, is_active: true, updated_at: new Date().toISOString() } as any)
+          .eq("slot", NOTICE_SLOT);
+        if (error) throw error;
+        setNoticeText(text);
+        setEditingNotice(false);
+        toast({ title: "公告已更新，全站即刻同步" });
+      }
+    } catch (err: any) {
+      toast({ title: "保存失败", description: "网络异常", variant: "destructive" });
+    } finally {
+      setSavingNotice(false);
+    }
+  };
 
   useEffect(() => {
     (async () => {
@@ -164,6 +225,70 @@ const Vip = () => {
             尊享节点 · 独享账号 · 极速体验
           </p>
         </motion.div>
+
+        {(noticeText || isAdmin) && (
+        <div className="w-full max-w-2xl flex flex-col gap-4 mb-6">
+          {/* 滚动公告：数据库有文案时才显示，清空即关闭 */}
+          {noticeText && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            transition={{ duration: 0.4 }}
+            className="overflow-hidden rounded-2xl border border-amber-300/25 bg-amber-400/[0.07] py-2.5"
+          >
+            <style>{`@keyframes dustanNoticeScroll { to { transform: translateX(-100%); } }`}</style>
+            <div
+              className="whitespace-nowrap"
+              style={{ display: "inline-block", paddingLeft: "100%", animation: "dustanNoticeScroll 26s linear infinite" }}
+            >
+              <span className="text-xs text-amber-100/90">{/^\p{Extended_Pictographic}/u.test(noticeText) ? noticeText : `${NOTICE_ICON} ${noticeText}`}</span>
+            </div>
+          </motion.div>
+          )}
+          {isAdmin && !editingNotice && (
+            <div className="flex justify-end -mt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setNoticeDraft(noticeText);
+                  setEditingNotice(true);
+                }}
+                className="text-[11px] text-amber-200/70 hover:text-amber-200 underline underline-offset-2"
+              >
+                编辑公告
+              </button>
+            </div>
+          )}
+          {isAdmin && editingNotice && (
+            <div className="rounded-2xl border border-amber-300/25 bg-zinc-900/80 p-3 space-y-2">
+              <textarea
+                rows={3}
+                value={noticeDraft}
+                onChange={(e) => setNoticeDraft(e.target.value)}
+                placeholder="输入滚动公告文字"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-white text-xs outline-none focus:border-accent resize-none"
+              />
+              <div className="flex gap-2 justify-end">
+                <button
+                  type="button"
+                  onClick={() => setEditingNotice(false)}
+                  className="px-4 py-1.5 rounded-lg bg-secondary/40 hover:bg-secondary/70 text-zinc-300 text-xs border border-border/50"
+                >
+                  取消
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void saveNotice()}
+                  disabled={savingNotice}
+                  className="px-4 py-1.5 rounded-lg bg-accent text-accent-foreground text-xs font-semibold hover:opacity-90 disabled:opacity-50"
+                >
+                  {savingNotice ? "保存中…" : "保存生效"}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+        )}
 
         <div className="w-full max-w-2xl grid grid-cols-2 gap-4 mb-6">
           {primary.map((c, i) => (
